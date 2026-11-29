@@ -70,9 +70,6 @@
 .button.primary:hover:after{left:130%}
 .hero-actions .button.primary{animation:glow 3.4s ease-in-out infinite}
 .plan{position:relative;isolation:isolate;font-variant-numeric:tabular-nums}
-.plan:before,.download:after{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(340px circle at var(--mx,50%) var(--my,40%),#6245e82e,transparent 70%)}
-.plan:hover:before,.download:hover:after{opacity:1}
-.plan:hover,.plan:focus-within{box-shadow:0 22px 44px -22px #6245e873}
 .download{position:relative;isolation:isolate;overflow:hidden}
 .download:before{content:'';position:absolute;z-index:-1;width:440px;height:440px;right:-90px;top:-170px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#6245e83d,transparent 66%);animation:drift 15s ease-in-out infinite alternate}
 .free-entry-icon{transition:transform .3s,background .3s}.free-entry:hover .free-entry-icon{transform:rotate(-8deg) scale(1.08);background:#6245e826}
@@ -207,8 +204,7 @@ if(!reduce&&'IntersectionObserver' in window){
 }else targets.forEach(el=>el.classList.add('in'));
 /* glow follows the cursor */
 if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce){
-  $('.plan,.download').forEach(el=>el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true}));
-}
+  }
 /* active nav link */
 const links=$('.header nav a');const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
 if('IntersectionObserver' in window){
